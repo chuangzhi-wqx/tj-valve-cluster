@@ -1,0 +1,247 @@
+/* ============================================================
+   天津阀门 · 平台能力层样式（账号 / 入驻 / 金融 / 联系 / 文档弹层）
+   ------------------------------------------------------------
+   为什么不写进 base.scss：
+   base.scss 是「设计系统」，与站点气质绑定；这一层是「平台功能的外壳」，
+   各站结构相同、配色与圆角各异。放在这里，改配色不用碰结构，
+   改结构也不会动到设计系统 —— 各站各自维护一份，但结构一致。
+
+   【这一份的差别只在三处】
+   1. 圆角：容器 var(--r-lg) = 16px、表单控件 var(--r) = 10px。
+      与自行车（4/6/10）、机器人（2/3/4）、汽车零部件（6/8/12/18）分开。
+   2. 强调色：accent 用青绿 #2F8F72（数据高亮），
+      primary 用墨绿 #1B5E4A。同一位置取更冷、更沉的绿。
+   3. 边框：细边 + 浅阴影，不做大投影，卡片与底色靠描边区分。
+   ============================================================ */
+
+/* ---------- 表单基座 ---------- */
+.fm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.fm-grid .full { grid-column: 1 / -1; }
+
+.fm-field { display: flex; flex-direction: column; min-width: 0; }
+.fm-field > label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-800);
+  margin-bottom: 6px;
+  line-height: 1.4;
+  letter-spacing: -.1px;
+}
+.fm-field > label .req { color: var(--danger); margin-left: 2px; }
+
+.fm-inp,
+.fm-sel,
+.fm-ta {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--ink-900);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  border-radius: var(--r);
+  transition: border-color .14s, box-shadow .14s;
+}
+.fm-inp::placeholder,
+.fm-ta::placeholder { color: var(--ink-400); }
+.fm-inp:focus,
+.fm-sel:focus,
+.fm-ta:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-050);
+}
+.fm-inp.fm-err,
+.fm-sel.fm-err,
+.fm-ta.fm-err {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px #fbeae8;
+}
+.fm-sel { appearance: none; cursor: pointer; padding-right: 28px; }
+.fm-ta { resize: vertical; min-height: 80px; line-height: 1.7; }
+
+.fm-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+
+/* 多选胶囊：直角，不用圆角。选中态靠左侧 2px 竖条，
+   而不是整块换底色 —— 一整排 8 个都选中时换底色会糊成一片。 */
+.pick-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: border-color .16s, background .16s, color .16s;
+  user-select: none;
+}
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick:hover { border-color: var(--ink-400); color: var(--ink-900); }
+.pick.on {
+  border-color: var(--primary);
+  background: var(--primary-050);
+  color: var(--primary-2);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+/* 复选行 */
+.chk-row { display: flex; flex-direction: column; gap: 10px; }
+.chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--ink-600);
+  cursor: pointer;
+}
+.chk input {
+  width: 15px; height: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.chk .req { color: var(--danger); margin-left: 2px; }
+
+/* 表单按钮行 */
+.fm-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.fm-acts .btn-lg { height: 44px; padding: 0 24px; font-size: 14px; }
+.fm-acts .sp { margin-left: auto; }
+
+/* ---------- 侧栏卡 ---------- */
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  padding: 17px;
+}
+.side-card h4 {
+  /* 侧栏标题用等宽字 + 全大写间距，与正文拉开层级 */
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.side-card + .side-card { margin-top: 12px; }
+
+/* ---------- 提交成功态 ---------- */
+.done-card {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--surface);
+  padding: 30px 26px 24px;
+  text-align: center;
+}
+.done-ic {
+  /* 方形不是圆形：这个站没有圆角语言，成功的对勾也应该是块方章 */
+  width: 50px; height: 50px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r);
+  background: var(--ok-050);
+  color: var(--ok);
+}
+.done-ic .qx-icon { width: 26px; height: 26px; }
+.done-card h3 { font-size: 19px; margin-bottom: 9px; letter-spacing: -.4px; }
+.done-card .ds {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-500);
+  max-width: 420px;
+  margin: 0 auto;
+}
+.done-kv {
+  margin: 20px auto 0;
+  max-width: 384px;
+  padding: 4px 14px;
+  background: var(--bg-2);
+  border-radius: var(--r);
+  text-align: left;
+}
+.done-kv .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+}
+.done-kv .row + .row { border-top: 1px dashed var(--line-2); }
+.done-kv .k { font-size: 11.5px; color: var(--ink-500); flex-shrink: 0; }
+.done-kv .v { font-size: 12.5px; color: var(--ink-800); font-weight: 600; }
+.done-kv .mono { font-family: var(--mono); letter-spacing: .3px; }
+.done-steps {
+  margin: 20px auto 0;
+  max-width: 384px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.done-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+.done-steps li b {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+.done-card .acts {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- 两栏布局（主栏 + 侧栏） ---------- */
+.lay-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 22px;
+  align-items: start;
+}
+.lay-main.no-side { grid-template-columns: minmax(0, 1fr); }
+
+/* 折列阈值定在 860 而不是 900。
+   900 是本项目的主预览宽度，正好落在 900 的话会让「主栏 + 侧栏」
+   在预览里就已经折成单列 —— 那这套两栏结构等于白做。
+   860 时可用宽 804，扣掉 268 侧栏与 22 间距，主栏还有 514，
+   两个并排字段各 249px，够放「统一社会信用代码」这种 18 位串。 */
+@media (max-width: 860px) {
+  .lay-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .fm-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 13px; }
+}
