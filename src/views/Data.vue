@@ -226,7 +226,7 @@
                    支持 download 的浏览器直接落盘；不支持的（部分移动端内置浏览器）
                    会返回空白页，加 _blank 至少还能在新标签里正常预览 PDF。
                    rel="noopener" 是 _blank 的标配，不加会让新页拿到 window.opener。 -->
-              <a :href="r.file" download target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <a :href="BASE + r.file" download target="_blank" rel="noopener" class="btn btn-primary btn-sm">
                 下载全文 <QxIcon name="arrow" />
               </a>
             </div>
@@ -281,6 +281,8 @@
 <script setup>
 import QxIcon from '@/components/QxIcon.vue'
 import { KPI, LOCALIZE, SERIES, EXPORT, LABOR, REPORTS, REPORT_ASK, CALIBER } from '@/data/stats'
+
+const BASE = import.meta.env.BASE_URL
 
 /* 迷你走势柱高：按本组最大值归一，最低给 3px 保底，否则最后一根会消失 */
 function barH (str, i) {
